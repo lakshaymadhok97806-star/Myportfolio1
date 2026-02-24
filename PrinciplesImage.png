@@ -1,0 +1,29 @@
+// app.jsx
+
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import PartnersHomepage from "./pages/PartnersHomepage.jsx";
+
+function App() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <BrowserRouter>
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<PartnersHomepage />} />
+          </Routes>
+        </main>
+        {/* Footer is placed in the dark theme to create a strong visual separation.
+                   The added classes ensure the full width background stretch. */}
+        <div className="dark w-screen relative left-[calc(-50vw+50%)]">
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </div>
+  );
+}
+
+export default App;
